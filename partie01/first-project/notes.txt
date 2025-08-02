@@ -1,0 +1,19 @@
+** Extensions VS Code recommandées **
+
+- TypeScript Toolbox - Outils pour TypeScript
+
+- ESLint - Linting pour JavaScript/TypeScript
+
+- Prettier - Code formatter - Formatage automatique
+
+- Code Spell Checker - Vérification orthographique
+
+- Path IntelliSense - Autocomplétion pour les chemins
+
+- npm Intellisense - Autocomplétion pour les imports npm
+
+- Better Comments - Commentaires colorés
+
+- REST Client - Pour tester des APIs (si besoin)
+
+- Jest Runner - Pour les tests (si vous utiliserez Jest) 
