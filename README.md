@@ -2,57 +2,126 @@
 
 ## 📖 Vue d'ensemble
 
-Cette documentation TypeScript est organisée en **5 parties**, chaque partie contenant des **projets d'exemples** indépendants.
+Cette documentation TypeScript complète contient **81 projets d'exemples** organisés en **5 parties** thématiques. Chaque projet illustre un concept spécifique avec des exemples simples et exécutables.
 
-## 🗂️ Structure
+## 🗂️ Structure de la documentation
 
 ```
 doc-typescript/
-├── partie01/           # Concepts de base
-├── partie02/           # Types avancés
-├── partie03/           # Interfaces et classes
-├── partie04/           # Fonctions et génériques
-└── partie05/           # Méthodes de tableaux
+├── partie01/           # Concepts de base TypeScript (15 projets)
+│   ├── type-variables/
+│   ├── destructuration/
+│   ├── decorateurs/
+│   └── ...
+├── partie02/           # Types et fonctions intermédiaires (17 projets)
+│   ├── array/
+│   ├── enum/
+│   ├── type-union/
+│   └── ...
+├── partie03/           # POO avancée et interfaces (19 projets)
+│   ├── interface-et-classe-concrete/
+│   ├── heritage-entre-interfaces/
+│   ├── classe-generique/
+│   └── ...
+├── partie04/           # Types experts et génériques (15 projets)
+│   ├── arrow-function/
+│   ├── intersection-types/
+│   ├── fonction-generique/
+│   └── ...
+└── partie05/           # Méthodes de manipulation de tableaux (15 projets)
+    ├── concat/
+    ├── filter/
+    ├── reduce/
+    └── ...
 ```
 
-## 🚀 Démarrage rapide
+## � Contenu des parties
 
-### Option 1: Initialiser tous les projets
+### 🎯 Partie 01 - Concepts de base (15 projets)
 
-```bash
-./init-all-projects.sh
-```
+- Variables et types primitifs
+- Destructuration d'objets et tableaux
+- Opérateurs (spread, nullish coalescing)
+- Décorateurs de base
+- Configuration TypeScript
 
-### Option 2: Initialiser un projet spécifique
+### 🎯 Partie 02 - Types intermédiaires (17 projets)
+
+- Types union et enum
+- Fonctions avec/sans retour
+- Types d'objets et tableaux
+- Alias de types personnalisés
+- Surcharge de méthodes
+
+### 🎯 Partie 03 - POO avancée (19 projets)
+
+- Interfaces et classes abstraites/concrètes
+- Héritage et polymorphisme
+- Génériques et contraintes
+- Getters/setters et constructeurs
+- Décorateurs avancés
+
+### 🎯 Partie 04 - Types experts (15 projets)
+
+- Arrow functions et readonly
+- Types d'intersection
+- Génériques avec keyof
+- Test de types (typeof, instanceof, in)
+- Types discriminés
+
+### 🎯 Partie 05 - Méthodes de tableaux (15 projets)
+
+- Méthodes de transformation (map, filter, reduce)
+- Méthodes de recherche (find, indexOf, includes)
+- Méthodes de modification (push, pop, splice)
+- Méthodes de test (every, some)
+- Méthodes d'agrégation (join, concat)
+
+## 🚀 Utilisation
+
+### Tester un projet existant
 
 ```bash
 cd partie01/type-variables
-./setup-project.sh
-npm run dev
+npm start       # Exécution simple
+npm run dev     # Mode développement avec rechargement
 ```
 
-## 📁 Chaque projet contient
+### Ajouter un nouveau projet
 
-- `setup-project.sh` - Script d'initialisation
-- `src/index.ts` - Code d'exemple
-- `package.json` - Configuration npm
-- `tsconfig.json` - Configuration TypeScript
+Pour créer un nouveau projet dans une partie :
+
+```bash
+cd partie01/mon-nouveau-projet
+../setup-project.sh
+# Ou depuis la racine :
+./setup-project.sh partie01/mon-nouveau-projet
+```
+
+## 📁 Structure d'un projet
+
+Chaque projet contient :
+
+- `src/index.ts` - Code d'exemple avec documentation
+- `package.json` - Configuration npm avec scripts
+- `tsconfig.json` - Configuration TypeScript standardisée
 
 ## 🎯 Commandes disponibles
 
 Dans chaque projet :
 
 ```bash
-npm run dev    # Mode développement avec rechargement automatique
-npm start      # Exécution simple
-npm run build  # Compilation TypeScript
-npm run clean  # Nettoyer le dossier dist
+npm start      # Exécution avec ts-node
+npm run dev    # Mode développement avec nodemon
+npm run build  # Compilation TypeScript vers dist/
+npm run clean  # Nettoyer le dossier de build
 ```
 
-## ✨ Avantages de cette méthode
+## ✨ Avantages de cette approche
 
-- ✅ **Isolation complète** : Chaque concept dans son propre projet
-- ✅ **Exemples exécutables** : Testez immédiatement le code
-- ✅ **Setup automatisé** : Un script pour tout configurer
-- ✅ **Structure cohérente** : Même organisation partout
-- ✅ **Apprentissage progressif** : Un concept à la fois
+- 🎯 **Apprentissage progressif** : Un concept par projet
+- 🔧 **Exemples exécutables** : Testez immédiatement le code
+- 📦 **Isolation complète** : Dépendances et config indépendantes
+- 🔄 **Structure cohérente** : Même organisation partout
+- 🚀 **Setup rapide** : Script d'automatisation inclus
+- 📖 **Documentation intégrée** : Explications dans le code

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Script d'automatisation pour créer un projet TypeScript
-# Usage: ./setup-project.sh [nom-du-dossier]
+# Usage: ./setup-project.sh
 
 PROJECT_DIR=${1:-$(basename $(pwd))}
 
