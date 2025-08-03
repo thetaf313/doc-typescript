@@ -32,4 +32,3 @@ file.push("troisième arrivé");
 
 console.log("Premier servi:", file.shift()); // "premier arrivé"
 console.log("File restante:", file); // ["deuxième arrivé", "troisième arrivé"]
-

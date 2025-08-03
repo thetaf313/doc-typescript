@@ -22,4 +22,3 @@ console.log("Aliments:", aliments);
 const base: number[] = [10, 20];
 const resultat = base.concat(30, 40, [50, 60]);
 console.log("Résultat:", resultat); // [10, 20, 30, 40, 50, 60]
-

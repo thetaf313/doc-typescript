@@ -26,10 +26,9 @@ console.log("Mélange:", melange); // ["début", 0, 100, "fin"]
 // 4. Utilisation avec une pile inversée
 const pile: string[] = [];
 pile.unshift("troisième");
-pile.unshift("deuxième");  
+pile.unshift("deuxième");
 pile.unshift("premier");
 console.log("Ordre d'insertion au début:", pile); // ["premier", "deuxième", "troisième"]
 
 console.log("Récupération LIFO:", pile.shift()); // "premier"
 console.log("Pile restante:", pile); // ["deuxième", "troisième"]
-

@@ -27,9 +27,11 @@ interface Personne {
 const personnes: Personne[] = [
   { nom: "Alice", age: 25 },
   { nom: "Bob", age: 20 },
-  { nom: "Charlie", age: 30 }
+  { nom: "Charlie", age: 30 },
 ];
 
 const personnesParAge = [...personnes].sort((a, b) => a.age - b.age);
-console.log("Personnes par âge:", personnesParAge.map(p => `${p.nom}: ${p.age}`));
-
+console.log(
+  "Personnes par âge:",
+  personnesParAge.map((p) => `${p.nom}: ${p.age}`)
+);

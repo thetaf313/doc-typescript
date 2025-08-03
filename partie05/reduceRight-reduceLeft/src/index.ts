@@ -31,4 +31,3 @@ console.log("Structure G→D:", structureGD);
 
 const structureDG = mots.reduceRight((acc, mot) => `(${mot} ${acc})`, "");
 console.log("Structure D→G:", structureDG);
-

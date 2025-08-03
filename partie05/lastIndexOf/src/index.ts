@@ -27,4 +27,3 @@ console.log("Dernier 'chat' avant index 3:", indexChatAvant); // 2
 // 5. Élément non trouvé
 const indexInexistant = nombres.lastIndexOf(99);
 console.log("Index de 99:", indexInexistant); // -1
-

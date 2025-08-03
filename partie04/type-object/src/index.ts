@@ -1,8 +1,8 @@
 /**
  * Exemple TypeScript pour le projet: type-object
- * 
+ *
  * Démonstration du type object en TypeScript
- * 
+ *
  * Pour exécuter:
  * npm run dev    # Mode développement avec rechargement automatique
  * npm start      # Exécution simple
@@ -17,11 +17,11 @@ console.log("🎯 Démarrage du projet TypeScript - Type object");
 
 // Le type 'object' représente tout ce qui n'est pas primitif
 function processObject(obj: object): string {
-    // On peut vérifier que c'est un objet, mais on ne peut pas accéder aux propriétés
-    console.log("Type:", typeof obj);
-    console.log("Est un objet:", obj instanceof Object);
-    
-    return JSON.stringify(obj);
+  // On peut vérifier que c'est un objet, mais on ne peut pas accéder aux propriétés
+  console.log("Type:", typeof obj);
+  console.log("Est un objet:", obj instanceof Object);
+
+  return JSON.stringify(obj);
 }
 
 // Exemples d'objets
@@ -45,17 +45,17 @@ console.log("Date:", processObject(date));
 
 // {} accepte tout sauf null et undefined
 function acceptsEmptyObject(value: {}): string {
-    return `Valeur reçue: ${value}`;
+  return `Valeur reçue: ${value}`;
 }
 
 // object n'accepte que les objets (pas les primitifs)
 function acceptsObject(value: object): string {
-    return `Objet reçu: ${JSON.stringify(value)}`;
+  return `Objet reçu: ${JSON.stringify(value)}`;
 }
 
 // Object (constructor) - généralement à éviter
 function acceptsObjectConstructor(value: Object): string {
-    return `Object constructor: ${value}`;
+  return `Object constructor: ${value}`;
 }
 
 console.log("\n=== 2. Différences object vs {} vs Object ===");
@@ -79,31 +79,31 @@ type NumberDictionary = Record<string, number>;
 type BooleanSettings = Record<string, boolean>;
 
 const roles: UserRoles = {
-    "admin": "Administrateur",
-    "user": "Utilisateur",
-    "guest": "Invité"
+  admin: "Administrateur",
+  user: "Utilisateur",
+  guest: "Invité",
 };
 
 const scores: NumberDictionary = {
-    "math": 95,
-    "science": 87,
-    "history": 92
+  math: 95,
+  science: 87,
+  history: 92,
 };
 
 const settings: BooleanSettings = {
-    "darkMode": true,
-    "notifications": false,
-    "autoSave": true
+  darkMode: true,
+  notifications: false,
+  autoSave: true,
 };
 
 function printRecord<K extends string | number | symbol, V>(
-    record: Record<K, V>,
-    title: string
+  record: Record<K, V>,
+  title: string
 ): void {
-    console.log(`\n${title}:`);
-    for (const [key, value] of Object.entries(record)) {
-        console.log(`  ${key}: ${value}`);
-    }
+  console.log(`\n${title}:`);
+  for (const [key, value] of Object.entries(record)) {
+    console.log(`  ${key}: ${value}`);
+  }
 }
 
 console.log("\n=== 3. Record<K, V> ===");
@@ -117,35 +117,35 @@ printRecord(settings, "Paramètres");
 
 // Index signature - clés string, valeurs any
 interface FlexibleObject {
-    [key: string]: any;
+  [key: string]: any;
 }
 
 // Index signature avec contraintes
 interface StringDictionary {
-    [key: string]: string;
+  [key: string]: string;
 }
 
 interface NumberedItems {
-    [index: number]: string;
+  [index: number]: string;
 }
 
 const flexible: FlexibleObject = {
-    name: "Alice",
-    age: 30,
-    isActive: true,
-    hobbies: ["reading", "coding"]
+  name: "Alice",
+  age: 30,
+  isActive: true,
+  hobbies: ["reading", "coding"],
 };
 
 const dictionary: StringDictionary = {
-    "hello": "bonjour",
-    "goodbye": "au revoir",
-    "thank you": "merci"
+  hello: "bonjour",
+  goodbye: "au revoir",
+  "thank you": "merci",
 };
 
 const items: NumberedItems = {
-    0: "first",
-    1: "second",
-    2: "third"
+  0: "first",
+  1: "second",
+  2: "third",
 };
 
 console.log("\n=== 4. Index signatures ===");
@@ -162,10 +162,10 @@ console.log(`Accès dynamique à ${key}:`, flexible[key]);
 // ============================================
 
 interface User {
-    id: number;
-    name: string;
-    email: string;
-    isActive: boolean;
+  id: number;
+  name: string;
+  email: string;
+  isActive: boolean;
 }
 
 // keyof pour obtenir les clés d'un type
@@ -173,22 +173,22 @@ type UserKeys = keyof User; // "id" | "name" | "email" | "isActive"
 
 // typeof pour obtenir le type d'une valeur
 const sampleUser: User = {
-    id: 1,
-    name: "Bob",
-    email: "bob@example.com",
-    isActive: true
+  id: 1,
+  name: "Bob",
+  email: "bob@example.com",
+  isActive: true,
 };
 
 type SampleUserType = typeof sampleUser; // équivalent à User
 
 // Fonction générique qui utilise keyof
 function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
-    return obj[key];
+  return obj[key];
 }
 
 // Fonction pour mettre à jour une propriété
 function updateProperty<T, K extends keyof T>(obj: T, key: K, value: T[K]): T {
-    return { ...obj, [key]: value };
+  return { ...obj, [key]: value };
 }
 
 console.log("\n=== 5. Object utilities ===");
@@ -206,7 +206,7 @@ console.log("Utilisateur modifié:", updatedUser);
 
 // Partial - toutes les propriétés deviennent optionnelles
 function updateUser(user: User, updates: Partial<User>): User {
-    return { ...user, ...updates };
+  return { ...user, ...updates };
 }
 
 // Pick - sélectionner certaines propriétés
@@ -217,9 +217,9 @@ type UserWithoutId = Omit<User, "id">;
 
 // Required - toutes les propriétés deviennent obligatoires
 interface OptionalUser {
-    id?: number;
-    name?: string;
-    email?: string;
+  id?: number;
+  name?: string;
+  email?: string;
 }
 
 type CompleteUser = Required<OptionalUser>;
@@ -233,11 +233,10 @@ const basicInfo: UserBasicInfo = { id: 1, name: "Alice" };
 console.log("Info basique:", basicInfo);
 
 const userWithoutId: UserWithoutId = {
-    name: "Charlie",
-    email: "charlie@example.com",
-    isActive: true
+  name: "Charlie",
+  email: "charlie@example.com",
+  isActive: true,
 };
 console.log("User sans ID:", userWithoutId);
 
 console.log("\n🎉 Exemples type object terminés!");
-

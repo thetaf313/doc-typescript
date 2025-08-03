@@ -30,4 +30,3 @@ console.log("Comptage:", comptage); // {chat: 3, chien: 1, oiseau: 1}
 const lettres: string[] = ["T", "y", "p", "e", "S", "c", "r", "i", "p", "t"];
 const mot = lettres.reduce((acc, lettre) => acc + lettre, "");
 console.log("Mot formé:", mot); // "TypeScript"
-

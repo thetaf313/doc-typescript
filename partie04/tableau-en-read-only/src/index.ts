@@ -1,8 +1,8 @@
 /**
  * Exemple TypeScript pour le projet: tableau-en-read-only
- * 
+ *
  * Démonstration des tableaux en lecture seule (readonly) en TypeScript
- * 
+ *
  * Pour exécuter:
  * npm run dev    # Mode développement avec rechargement automatique
  * npm start      # Exécution simple
@@ -42,20 +42,23 @@ console.log("Longueur des scores:", scores.length);
 
 // Fonction qui garantit de ne pas modifier le tableau d'entrée
 function calculateAverage(numbers: readonly number[]): number {
-    if (numbers.length === 0) return 0;
-    
-    const sum = numbers.reduce((acc, num) => acc + num, 0);
-    return sum / numbers.length;
+  if (numbers.length === 0) return 0;
+
+  const sum = numbers.reduce((acc, num) => acc + num, 0);
+  return sum / numbers.length;
 }
 
 function findMax(numbers: readonly number[]): number | undefined {
-    if (numbers.length === 0) return undefined;
-    
-    return Math.max(...numbers);
+  if (numbers.length === 0) return undefined;
+
+  return Math.max(...numbers);
 }
 
-function formatList(items: readonly string[], separator: string = ", "): string {
-    return items.join(separator);
+function formatList(
+  items: readonly string[],
+  separator: string = ", "
+): string {
+  return items.join(separator);
 }
 
 console.log("\n=== 2. Fonctions avec readonly ===");
@@ -68,26 +71,26 @@ console.log("Liste formatée:", formatList(names, " | "));
 // ============================================
 
 interface User {
-    readonly id: number;
-    name: string;
-    email: string;
+  readonly id: number;
+  name: string;
+  email: string;
 }
 
 const users: readonly User[] = [
-    { id: 1, name: "Alice", email: "alice@example.com" },
-    { id: 2, name: "Bob", email: "bob@example.com" },
-    { id: 3, name: "Charlie", email: "charlie@example.com" }
+  { id: 1, name: "Alice", email: "alice@example.com" },
+  { id: 2, name: "Bob", email: "bob@example.com" },
+  { id: 3, name: "Charlie", email: "charlie@example.com" },
 ];
 
 // Fonction pour chercher un utilisateur sans modifier le tableau
 function findUserById(users: readonly User[], id: number): User | undefined {
-    return users.find(user => user.id === id);
+  return users.find((user) => user.id === id);
 }
 
 // Fonction pour créer une version filtrée (nouveau tableau)
 function filterActiveUsers(users: readonly User[]): User[] {
-    // On peut créer un nouveau tableau
-    return users.filter(user => user.email.includes("@"));
+  // On peut créer un nouveau tableau
+  return users.filter((user) => user.email.includes("@"));
 }
 
 console.log("\n=== 3. Readonly avec objets ===");
@@ -109,18 +112,18 @@ const readonlyScores: readonly number[] = mutableScores;
 
 // Conversion depuis readonly (potentiellement dangereuse)
 function makeArrayMutable<T>(arr: readonly T[]): T[] {
-    return [...arr]; // Crée une copie mutable
+  return [...arr]; // Crée une copie mutable
 }
 
 function processScores(scores: readonly number[]): number[] {
-    // Créer une copie mutable pour traitement
-    const workingCopy = [...scores];
-    
-    // Maintenant on peut modifier la copie
-    workingCopy.sort((a, b) => b - a); // Tri décroissant
-    workingCopy.push(100); // Ajouter une valeur
-    
-    return workingCopy;
+  // Créer une copie mutable pour traitement
+  const workingCopy = [...scores];
+
+  // Maintenant on peut modifier la copie
+  workingCopy.sort((a, b) => b - a); // Tri décroissant
+  workingCopy.push(100); // Ajouter une valeur
+
+  return workingCopy;
 }
 
 console.log("\n=== 4. Conversion readonly <-> mutable ===");
@@ -136,23 +139,26 @@ console.log("Scores originaux inchangés:", readonlyScores);
 
 // Interface générique avec tableau readonly
 interface DataContainer<T> {
-    readonly items: readonly T[];
-    readonly count: number;
+  readonly items: readonly T[];
+  readonly count: number;
 }
 
 function createContainer<T>(items: T[]): DataContainer<T> {
-    return {
-        items: [...items], // Copie pour immutabilité
-        count: items.length
-    };
+  return {
+    items: [...items], // Copie pour immutabilité
+    count: items.length,
+  };
 }
 
 // Fonction utilitaire pour ajouter un élément (retourne nouveau container)
-function addToContainer<T>(container: DataContainer<T>, newItem: T): DataContainer<T> {
-    return {
-        items: [...container.items, newItem],
-        count: container.count + 1
-    };
+function addToContainer<T>(
+  container: DataContainer<T>,
+  newItem: T
+): DataContainer<T> {
+  return {
+    items: [...container.items, newItem],
+    count: container.count + 1,
+  };
 }
 
 console.log("\n=== 5. Readonly avec génériques ===");
@@ -176,8 +182,8 @@ console.log("✅ Utilisez const assertions pour l'immutabilité complète");
 
 // Const assertion pour immutabilité profonde
 const config = [
-    { env: "dev", port: 3000 },
-    { env: "prod", port: 8080 }
+  { env: "dev", port: 3000 },
+  { env: "prod", port: 8080 },
 ] as const;
 
 console.log("Config immutable:", config);
@@ -186,11 +192,10 @@ console.log("Config immutable:", config);
 
 // Fonction helper pour créer des tableaux readonly
 function createReadonlyArray<T>(...items: T[]): readonly T[] {
-    return items;
+  return items;
 }
 
 const immutableList = createReadonlyArray("a", "b", "c");
 console.log("Liste immutable:", immutableList);
 
 console.log("\n🎉 Exemples tableaux readonly terminés!");
-

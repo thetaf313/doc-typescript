@@ -27,4 +27,3 @@ console.log("Index de 'vert' à partir de 2:", indexVertSuivant); // 3
 const fruits: string[] = ["pomme", "banane", "orange"];
 const existePomme = fruits.indexOf("pomme") !== -1;
 console.log("Pomme existe:", existePomme); // true
-

@@ -28,4 +28,3 @@ console.log("Somme:", chaineNombres); // "1 + 2 + 3 + 4 + 5"
 const lettres: string[] = ["T", "S"];
 const sigle = lettres.join("");
 console.log("Sigle:", sigle); // "TS"
-

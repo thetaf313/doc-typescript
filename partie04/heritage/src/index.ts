@@ -1,8 +1,8 @@
 /**
  * Exemple TypeScript pour le projet: heritage
- * 
+ *
  * Démonstration de l'héritage de classes en TypeScript
- * 
+ *
  * Pour exécuter:
  * npm run dev    # Mode développement avec rechargement automatique
  * npm start      # Exécution simple
@@ -16,65 +16,65 @@ console.log("🎯 Démarrage du projet TypeScript - Héritage");
 // ============================================
 
 class Animal {
-    protected name: string;
-    protected age: number;
+  protected name: string;
+  protected age: number;
 
-    constructor(name: string, age: number) {
-        this.name = name;
-        this.age = age;
-    }
+  constructor(name: string, age: number) {
+    this.name = name;
+    this.age = age;
+  }
 
-    makeSound(): void {
-        console.log(`${this.name} fait du bruit`);
-    }
+  makeSound(): void {
+    console.log(`${this.name} fait du bruit`);
+  }
 
-    getInfo(): string {
-        return `${this.name} a ${this.age} ans`;
-    }
+  getInfo(): string {
+    return `${this.name} a ${this.age} ans`;
+  }
 }
 
 class Dog extends Animal {
-    private breed: string;
+  private breed: string;
 
-    constructor(name: string, age: number, breed: string) {
-        super(name, age); // Appel du constructeur parent
-        this.breed = breed;
-    }
+  constructor(name: string, age: number, breed: string) {
+    super(name, age); // Appel du constructeur parent
+    this.breed = breed;
+  }
 
-    // Override - redéfinition de méthode
-    makeSound(): void {
-        console.log(`${this.name} aboie: Woof! Woof!`);
-    }
+  // Override - redéfinition de méthode
+  makeSound(): void {
+    console.log(`${this.name} aboie: Woof! Woof!`);
+  }
 
-    // Nouvelle méthode spécifique au chien
-    fetch(): void {
-        console.log(`${this.name} rapporte la balle`);
-    }
+  // Nouvelle méthode spécifique au chien
+  fetch(): void {
+    console.log(`${this.name} rapporte la balle`);
+  }
 
-    getBreed(): string {
-        return this.breed;
-    }
+  getBreed(): string {
+    return this.breed;
+  }
 }
 
 class Cat extends Animal {
-    private indoorOnly: boolean;
+  private indoorOnly: boolean;
 
-    constructor(name: string, age: number, indoorOnly: boolean = false) {
-        super(name, age);
-        this.indoorOnly = indoorOnly;
-    }
+  constructor(name: string, age: number, indoorOnly: boolean = false) {
+    super(name, age);
+    this.indoorOnly = indoorOnly;
+  }
 
-    makeSound(): void {
-        console.log(`${this.name} miaule: Meow!`);
-    }
+  makeSound(): void {
+    console.log(`${this.name} miaule: Meow!`);
+  }
 
-    climb(): void {
-        console.log(`${this.name} grimpe sur le canapé`);
-    }
+  climb(): void {
+    console.log(`${this.name} grimpe sur le canapé`);
+  }
 
-    isIndoor(): boolean {
-        return this.indoorOnly;
-    }
+  isIndoor(): boolean {
+    return this.indoorOnly;
+  }
 }
 
 console.log("\n=== 1. Héritage basique ===");
@@ -97,64 +97,64 @@ console.log("Chat d'intérieur:", cat.isIndoor());
 // ============================================
 
 abstract class Vehicle {
-    protected brand: string;
-    protected year: number;
+  protected brand: string;
+  protected year: number;
 
-    constructor(brand: string, year: number) {
-        this.brand = brand;
-        this.year = year;
-    }
+  constructor(brand: string, year: number) {
+    this.brand = brand;
+    this.year = year;
+  }
 
-    // Méthode concrète
-    getDetails(): string {
-        return `${this.brand} ${this.year}`;
-    }
+  // Méthode concrète
+  getDetails(): string {
+    return `${this.brand} ${this.year}`;
+  }
 
-    // Méthode abstraite - doit être implémentée par les sous-classes
-    abstract start(): void;
-    abstract getMaxSpeed(): number;
+  // Méthode abstraite - doit être implémentée par les sous-classes
+  abstract start(): void;
+  abstract getMaxSpeed(): number;
 }
 
 class Car extends Vehicle {
-    private numberOfDoors: number;
+  private numberOfDoors: number;
 
-    constructor(brand: string, year: number, numberOfDoors: number) {
-        super(brand, year);
-        this.numberOfDoors = numberOfDoors;
-    }
+  constructor(brand: string, year: number, numberOfDoors: number) {
+    super(brand, year);
+    this.numberOfDoors = numberOfDoors;
+  }
 
-    start(): void {
-        console.log(`${this.getDetails()} démarre avec le moteur`);
-    }
+  start(): void {
+    console.log(`${this.getDetails()} démarre avec le moteur`);
+  }
 
-    getMaxSpeed(): number {
-        return 200; // km/h
-    }
+  getMaxSpeed(): number {
+    return 200; // km/h
+  }
 
-    getDoors(): number {
-        return this.numberOfDoors;
-    }
+  getDoors(): number {
+    return this.numberOfDoors;
+  }
 }
 
 class Bicycle extends Vehicle {
-    private gears: number;
+  private gears: number;
 
-    constructor(brand: string, year: number, gears: number) {
-        super(brand, year);
-        this.gears = gears;
-    }
+  constructor(brand: string, year: number, gears: number) {
+    super(brand, year);
+    this.gears = gears;
+  }
 
-    start(): void {
-        console.log(`${this.getDetails()} démarre en pédalant`);
-    }
+  start(): void {
+    console.log(`${this.getDetails()} démarre en pédalant`);
+  }
 
-    getMaxSpeed(): number {
-        return 40; // km/h
-    }
+  getMaxSpeed(): number {
+    return 40; // km/h
+  }
 
-    getGears(): number {
-        return this.gears;
-    }
+  getGears(): number {
+    return this.gears;
+  }
 }
 
 console.log("\n=== 2. Classes abstraites ===");
@@ -175,42 +175,42 @@ console.log("Vitesses:", bike.getGears());
 // ============================================
 
 interface Flyable {
-    fly(): void;
-    altitude: number;
+  fly(): void;
+  altitude: number;
 }
 
 interface Swimmable {
-    swim(): void;
-    depth: number;
+  swim(): void;
+  depth: number;
 }
 
 // Une classe peut hériter d'une classe ET implémenter plusieurs interfaces
 class Duck extends Animal implements Flyable, Swimmable {
-    altitude: number = 0;
-    depth: number = 0;
+  altitude: number = 0;
+  depth: number = 0;
 
-    constructor(name: string, age: number) {
-        super(name, age);
-    }
+  constructor(name: string, age: number) {
+    super(name, age);
+  }
 
-    makeSound(): void {
-        console.log(`${this.name} fait: Coin coin!`);
-    }
+  makeSound(): void {
+    console.log(`${this.name} fait: Coin coin!`);
+  }
 
-    fly(): void {
-        this.altitude = 50;
-        console.log(`${this.name} vole à ${this.altitude}m d'altitude`);
-    }
+  fly(): void {
+    this.altitude = 50;
+    console.log(`${this.name} vole à ${this.altitude}m d'altitude`);
+  }
 
-    swim(): void {
-        this.depth = 2;
-        console.log(`${this.name} nage à ${this.depth}m de profondeur`);
-    }
+  swim(): void {
+    this.depth = 2;
+    console.log(`${this.name} nage à ${this.depth}m de profondeur`);
+  }
 
-    // Méthode spécifique
-    waddle(): void {
-        console.log(`${this.name} se dandine sur la terre`);
-    }
+  // Méthode spécifique
+  waddle(): void {
+    console.log(`${this.name} se dandine sur la terre`);
+  }
 }
 
 console.log("\n=== 3. Héritage multiple avec interfaces ===");
@@ -228,17 +228,17 @@ duck.waddle();
 
 // Fonction qui accepte n'importe quel Animal
 function makeAllSounds(animals: Animal[]): void {
-    console.log("\n=== 4. Polymorphisme ===");
-    animals.forEach(animal => {
-        console.log(animal.getInfo());
-        animal.makeSound(); // Méthode redéfinie dans chaque sous-classe
-    });
+  console.log("\n=== 4. Polymorphisme ===");
+  animals.forEach((animal) => {
+    console.log(animal.getInfo());
+    animal.makeSound(); // Méthode redéfinie dans chaque sous-classe
+  });
 }
 
 const animals: Animal[] = [
-    new Dog("Buddy", 4, "Golden Retriever"),
-    new Cat("Whiskers", 2, false),
-    new Duck("Daffy", 1)
+  new Dog("Buddy", 4, "Golden Retriever"),
+  new Cat("Whiskers", 2, false),
+  new Duck("Daffy", 1),
 ];
 
 makeAllSounds(animals);
@@ -248,35 +248,42 @@ makeAllSounds(animals);
 // ============================================
 
 class ElectricCar extends Car {
-    private batteryLevel: number;
+  private batteryLevel: number;
 
-    constructor(brand: string, year: number, numberOfDoors: number, batteryLevel: number) {
-        super(brand, year, numberOfDoors);
-        this.batteryLevel = batteryLevel;
-    }
+  constructor(
+    brand: string,
+    year: number,
+    numberOfDoors: number,
+    batteryLevel: number
+  ) {
+    super(brand, year, numberOfDoors);
+    this.batteryLevel = batteryLevel;
+  }
 
-    // Extension de la méthode getDetails()
-    getDetails(): string {
-        const baseDetails = super.getDetails(); // Appel méthode parent
-        return `${baseDetails} (Électrique - Batterie: ${this.batteryLevel}%)`;
-    }
+  // Extension de la méthode getDetails()
+  getDetails(): string {
+    const baseDetails = super.getDetails(); // Appel méthode parent
+    return `${baseDetails} (Électrique - Batterie: ${this.batteryLevel}%)`;
+  }
 
-    start(): void {
-        if (this.batteryLevel > 10) {
-            console.log(`${this.getDetails()} démarre silencieusement`);
-        } else {
-            console.log(`${this.getDetails()} - Batterie faible, impossible de démarrer`);
-        }
+  start(): void {
+    if (this.batteryLevel > 10) {
+      console.log(`${this.getDetails()} démarre silencieusement`);
+    } else {
+      console.log(
+        `${this.getDetails()} - Batterie faible, impossible de démarrer`
+      );
     }
+  }
 
-    charge(): void {
-        this.batteryLevel = 100;
-        console.log("Voiture rechargée à 100%");
-    }
+  charge(): void {
+    this.batteryLevel = 100;
+    console.log("Voiture rechargée à 100%");
+  }
 
-    getBatteryLevel(): number {
-        return this.batteryLevel;
-    }
+  getBatteryLevel(): number {
+    return this.batteryLevel;
+  }
 }
 
 console.log("\n=== 5. Extension avec super ===");
@@ -292,4 +299,3 @@ lowBatteryCar.charge();
 lowBatteryCar.start();
 
 console.log("\n🎉 Exemples héritage terminés!");
-

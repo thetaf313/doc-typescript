@@ -27,4 +27,3 @@ const lettres: string[] = ["a", "b", "c", "d", "e"];
 const finSupprimee = lettres.splice(2); // Supprimer à partir de l'index 2
 console.log("Fin supprimée:", finSupprimee); // ["c", "d", "e"]
 console.log("Lettres restantes:", lettres); // ["a", "b"]
-

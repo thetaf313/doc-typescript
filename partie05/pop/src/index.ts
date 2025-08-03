@@ -32,4 +32,3 @@ pile.push("troisième");
 
 console.log("Dépilage:", pile.pop()); // "troisième"
 console.log("Pile restante:", pile); // ["premier", "deuxième"]
-
