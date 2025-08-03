@@ -125,3 +125,17 @@ npm run clean  # Nettoyer le dossier de build
 - 🔄 **Structure cohérente** : Même organisation partout
 - 🚀 **Setup rapide** : Script d'automatisation inclus
 - 📖 **Documentation intégrée** : Explications dans le code
+
+## 👨‍💻 Auteur
+
+**Moustapha Sayande** _(alias Twist Price)_ - Développeur FullStack passionné par TypeScript et la pédagogie du code
+
+📧 **Contact :** [tapha.ednayas313@gmail.com](mailto:tapha.ednayas313@gmail.com)  
+🐙 **GitHub :** [github.com/thetaf313](https://github.com/thetaf313)  
+💼 **LinkedIn :** [linkedin.com/in/moustapha-sayande](https://linkedin.com/in/moustapha-sayande-254302365)
+
+---
+
+## 📄 Licence
+
+Cette documentation est libre d'utilisation à des fins éducatives et pédagogiques.
