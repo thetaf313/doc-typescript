@@ -9,7 +9,7 @@
  * npm run build  # Compilation
  */
 
-console.log("🎯 Démarrage du projet TypeScript - Décorateurs de classes");
+console.log("Démarrage du projet TypeScript - Décorateurs de classes");
 
 // ============================================
 // 1. DÉCORATEUR DE CLASSE SIMPLE

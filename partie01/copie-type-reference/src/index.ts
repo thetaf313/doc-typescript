@@ -9,7 +9,7 @@
  * npm run build  # Compilation
  */
 
-console.log("🎯 Démarrage du projet TypeScript - Copie types par référence");
+console.log("Démarrage du projet TypeScript - Copie types par référence");
 
 // ============================================
 // 1. COPIE SUPERFICIELLE D'OBJETS
@@ -83,4 +83,4 @@ console.log("\n=== 3. Copie avec types TypeScript ===");
 console.log("Config original:", config);
 console.log("Config copie:", configCopy);
 
-console.log("\n🎉 Exemples copie types par référence terminés!");
+console.log("\n Exemples copie types par référence terminés!");
